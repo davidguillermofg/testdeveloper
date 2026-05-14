@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.springframework.asm.TypeReference;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -29,8 +28,8 @@ public class InventoryStore {
         ClassPathResource resource = new ClassPathResource("data/inventory-input.json");
         try(InputStream in = resource.getInputStream()){
             var list = objectMapper.readValue(in, new com.fasterxml.jackson.core.type.TypeReference<java.util.List<InventoryRecord>>(){});
-            for(InventoryRecord r: list){
-                stockByProductId.put(r.getProductId(), stockByProductId.size());
+            for (InventoryRecord r : list) {
+                stockByProductId.put(r.getProductId(), r.getStock());
             }
             log.info("Loaded {} inventory rows", stockByProductId.size());
         }catch(IOException e){
